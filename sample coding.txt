@@ -1,0 +1,38 @@
+ 	WebDriverManager.chromedriver().setup();
+	   driver = new ChromeDriver();
+	   driver.manage().window().maximize();
+	   driver.get("https://adactinhotelapp.com/");
+
+		String text = driver.findElement(By.xpath("//td[contains(text(),'Search Hotel')]")).getText();
+		System.out.println(text);
+		boolean b = text.contains("Search Hotel");
+		System.out.println(b);
+
+
+		driver.findElement(By.id("location")).sendKeys("Melbourne");
+		driver.findElement(By.id("hotels")).sendKeys("Hotel Hervey");
+		driver.findElement(By.name("room_type")).sendKeys("Double");
+		driver.findElement(By.name("room_nos")).sendKeys("3 - Three");
+		driver.findElement(By.name("adult_room")).sendKeys("2 - Two");
+		driver.findElement(By.name("child_room")).sendKeys("1 - One");
+
+
+		driver.findElement(By.id("first_name")).sendKeys("Ragul");
+		driver.findElement(By.id("last_name")).sendKeys("Shiva");
+		driver.findElement(By.id("address")).sendKeys("XXX city");
+		driver.findElement(By.id("cc_num")).sendKeys("1234567890876231");
+		driver.findElement(By.id("cc_type")).sendKeys("VISA");
+		driver.findElement(By.name("cc_exp_month")).sendKeys("March");
+		driver.findElement(By.name("cc_exp_year")).sendKeys("2022");
+		driver.findElement(By.id("cc_cvv")).sendKeys("3214");
+
+
+driver.findElement(By.id("username")).sendKeys(UserName);
+		driver.findElement(By.id("password")).sendKeys(PassWord);
+
+WebElement element = driver.findElement(By.name("order_no"));
+		String attribute = element.getAttribute("value");
+		System.out.println("Order number-:" + attribute);
+	}
+String attributeValue = getAttributeValue(a.getOrderNumber(), "value");
+		System.out.println(attributeValue);
